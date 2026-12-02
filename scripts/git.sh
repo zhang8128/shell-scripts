@@ -12,7 +12,9 @@ greset () {
 }
 
 prune () {
-  git branch | grep -v "main" | xargs git branch -D
+  git branch | grep -v "main" | grep -v '^[*+]' | while read -r branch_name; do
+    git branch -D "$branch_name"
+  done
 }
 
 pull () {
